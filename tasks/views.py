@@ -2,8 +2,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.urls import reverse_lazy
 from .models import Task, TaskList
 from .forms import TaskForm, TaskListForm
-
-# --- СПИСКИ ЗАДАЧ (TaskList) ---
+from django.db.models import Q
 
 class TaskListListView(ListView):
     model = TaskList
@@ -27,14 +26,21 @@ class TaskListDeleteView(DeleteView):
     template_name = 'tasks/tasklist_confirm_delete.html'
     success_url = reverse_lazy('tasklist-list')
 
-
-# --- ЗАДАЧИ (Task) ---
-
 class TaskListView(ListView):
     model = Task
     template_name = 'tasks/task_list.html'
     context_object_name = 'tasks'
     ordering = ['-created_at']
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        query = self.request.GET.get('q')
+
+        if query:
+            queryset = queryset.filter(
+                Q(title__icontains=query) | Q(description__icontains=query)
+            )
+        return queryset
 
 class TaskDetailView(DetailView):
     model = Task
