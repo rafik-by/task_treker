@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Виртуальное окружение (PyCharm создал его автоматически)
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# Переменные окружения и секреты
+.env
+.env.*
+
+# IDE (PyCharm)
+.vscode/
+.idea/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Тесты и кэш
+.pytest_cache/
+.coverage
+htmlcov/
