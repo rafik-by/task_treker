@@ -13,9 +13,7 @@ class TaskForm(forms.ModelForm):
     class Meta:
         model = Task
 
-        fields = ['title', 'description', 'task_list', 'status', 'priority', 'due_date', 'due_time', 'image', 'attachment']
-
-        fields = ['title', 'description', 'task_list', 'status', 'priority', 'due_date', 'category']
+        fields = ['title', 'description', 'task_list', 'status', 'priority', 'due_date', 'due_time', 'image', 'attachment', 'category']
 
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Что нужно сделать?'}),
