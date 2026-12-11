@@ -1,0 +1,18 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mt-4 border-danger">
+    <div class="card-header bg-danger text-white">
+        <h4>Удалить список?</h4>
+    </div>
+    <div class="card-body">
+        <p>Вы уверены, что хотите удалить список: <strong>"{{ object.title }}"</strong>?</p>
+        <p class="text-muted">Внимание: все задачи внутри этого списка тоже удалятся!</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'tasklist-list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between">
+        <h3>{{ task.title }}</h3>
+        <span class="badge bg-secondary align-self-center">{{ task.get_status_display }}</span>
+    </div>
+    <div class="card-body">
+        <p><strong>Список:</strong> {{ task.task_list.title }}</p>
+        <p><strong>Приоритет:</strong> {{ task.get_priority_display }}</p>
+        <p><strong>Дедлайн:</strong> {{ task.due_date|default:"Не указан" }}</p>
+        <hr>
+        <p>{{ task.description|default:"Описание отсутствует." }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'task-update' task.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'task-list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}
