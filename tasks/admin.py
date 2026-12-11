@@ -7,6 +7,6 @@ class TaskListAdmin(admin.ModelAdmin):
 
 @admin.register(Task)
 class TaskAdmin(admin.ModelAdmin):
-    list_display = ('title', 'task_list', 'status', 'priority', 'due_date')
+    list_display = ('title', 'task_list', 'status', 'priority', 'due_date', 'due_time')
     list_filter = ('status', 'priority')
     search_fields = ('title', 'description')

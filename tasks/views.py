@@ -59,7 +59,7 @@ class TaskCalendarView(ListView):
         tasks_in_month = Task.objects.filter(
             due_date__year=year,
             due_date__month=month
-        ).order_by('due_date')
+        ).order_by('due_date', 'due_time')
 
         tasks_by_day = {}
         for task in tasks_in_month:

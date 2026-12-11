@@ -55,7 +55,7 @@
                                        class="badge text-wrap text-start w-100 p-2
                                               {% if task.status == 'done' %}bg-success{% elif task.priority == 'high' %}bg-danger{% elif task.priority == 'medium' %}bg-warning text-dark{% else %}bg-primary{% endif %}"
                                        title="{{ task.title }}">
-                                        {{ task.title|truncatechars:20 }}
+                                        {% if task.due_time %}<span class="small opacity-75">[{{ task.due_time|time:"H:i" }}]</span> {% endif %}{{ task.title|truncatechars:20 }}
                                     </a>
                                 </div>
                                 {% endfor %}

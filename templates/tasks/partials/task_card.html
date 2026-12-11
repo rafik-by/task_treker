@@ -5,7 +5,7 @@
             <span class="badge {% if task.priority == 'high' %}bg-danger{% elif task.priority == 'medium' %}bg-warning{% else %}bg-success{% endif %}">{{ task.get_priority_display }}</span>
         </div>
         <h6 class="card-subtitle mb-2 text-muted">{{ task.task_list.title }}</h6>
-        {% if task.due_date %}<p class="card-text mb-1 small text-muted"><i class="bi bi-calendar3"></i> {{ task.due_date }}</p>{% endif %}
+        {% if task.due_date %}<p class="card-text mb-1 small text-muted"><i class="bi bi-calendar3"></i> {{ task.due_date }}{% if task.due_time %} <i class="bi bi-clock ms-1"></i> {{ task.due_time|time:"H:i" }}{% endif %}</p>{% endif %}
         <div class="mb-2">
             {% if task.image %}<i class="bi bi-image text-muted me-2" title="Есть изображение"></i>{% endif %}
             {% if task.attachment %}<i class="bi bi-paperclip text-muted" title="Есть файл"></i>{% endif %}

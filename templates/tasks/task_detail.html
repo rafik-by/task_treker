@@ -30,7 +30,7 @@
                     <div class="col-sm-8">
                         {{ task.due_date|default:"Не указан" }}
                         {% if task.due_time %}
-                            
+                            в {{ task.due_time|time:"H:i" }}
                         {% endif %}
                     </div>
                 </div>
