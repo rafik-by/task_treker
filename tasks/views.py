@@ -1,6 +1,6 @@
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from .models import Task, TaskList
+from .models import Task, TaskList, Category
 from .forms import TaskForm, TaskListForm
 from django.db.models import Q
 
@@ -162,3 +162,9 @@ class TaskDeleteView(DeleteView):
     model = Task
     template_name = 'tasks/task_confirm_delete.html'
     success_url = reverse_lazy('task-list')
+
+class CategoryCreateView(CreateView):
+    model = Category
+    fields = ['name']
+    template_name = 'tasks/category_form.html'
+    success_url = reverse_lazy('task-create')
