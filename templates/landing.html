@@ -1,0 +1,16 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4">Добро пожаловать в Трекер задач</h1>
+        <p class="lead">Организуйте свои дела эффективно и просто.</p>
+        <hr class="my-4">
+        <p>Чтобы начать пользоваться сервисом, пожалуйста, войдите в свой аккаунт или зарегистрируйтесь.</p>
+        <div class="mt-4">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-2">Войти</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">Регистрация</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
