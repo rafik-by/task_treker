@@ -6,6 +6,10 @@
         </div>
         <h6 class="card-subtitle mb-2 text-muted">{{ task.task_list.title }}</h6>
         {% if task.due_date %}<p class="card-text mb-1 small text-muted"><i class="bi bi-calendar3"></i> {{ task.due_date }}</p>{% endif %}
+        <div class="mb-2">
+            {% if task.image %}<i class="bi bi-image text-muted me-2" title="Есть изображение"></i>{% endif %}
+            {% if task.attachment %}<i class="bi bi-paperclip text-muted" title="Есть файл"></i>{% endif %}
+        </div>
         <p class="card-text">{{ task.description|truncatechars:100 }}</p>
         <div class="mb-3">
             <label class="small text-muted">Статус:</label>

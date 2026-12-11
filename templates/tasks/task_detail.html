@@ -34,8 +34,24 @@
                         {% endif %}
                     </div>
                 </div>
-                
-                
+                {% if task.image %}
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted"><i class="bi bi-image"></i> Изображение:</div>
+                    <div class="col-sm-8">
+                        <img src="{{ task.image.url }}" class="img-fluid rounded border" style="max-height: 400px;" alt="{{ task.title }}">
+                    </div>
+                </div>
+                {% endif %}
+                {% if task.attachment %}
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted"><i class="bi bi-paperclip"></i> Файл:</div>
+                    <div class="col-sm-8">
+                        <a href="{{ task.attachment.url }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                            Скачать {{ task.attachment.name|truncatechars:30 }}
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
                 <hr>
                 <div class="py-2">
                     <h5 class="text-muted mb-3">Описание</h5>

@@ -38,6 +38,8 @@ class Task(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='todo', verbose_name="Статус")
     priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default='medium', verbose_name="Приоритет")
     due_date = models.DateField(null=True, blank=True, verbose_name="Дата выполнения")
+    image = models.ImageField(upload_to='tasks/images/', null=True, blank=True, verbose_name="Изображение")
+    attachment = models.FileField(upload_to='tasks/attachments/', null=True, blank=True, verbose_name="Файл")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     def __str__(self):

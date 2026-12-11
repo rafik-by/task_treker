@@ -3,6 +3,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-lde9c-zkba@gsr*&-0823c5!0ape1u$t(ogs5_bc+(j&a2w4u-'
 DEBUG = True
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10
+}
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -57,3 +61,6 @@ USE_TZ = True
 STATIC_URL = 'static/'
 TIME_ZONE = 'Europe/Minsk'
 LANGUAGE_CODE = 'ru-ru'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

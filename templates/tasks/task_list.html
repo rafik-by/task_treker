@@ -19,5 +19,6 @@
         {% empty %}<div class="col-12"><div class="alert alert-info shadow-sm">Задач не найдено.</div></div>
         {% endfor %}
     </div>
+    {% include 'tasks/partials/pagination.html' %}
 </div>
 {% endblock %}

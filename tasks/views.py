@@ -11,6 +11,7 @@ class TaskListListView(ListView):
     model = TaskList
     template_name = 'tasks/tasklist_list.html'
     context_object_name = 'task_lists'
+    paginate_by = 6
 
 class TaskListCreateView(CreateView):
     model = TaskList
@@ -33,6 +34,7 @@ class TaskListView(ListView):
     model = Task
     template_name = 'tasks/task_list.html'
     context_object_name = 'tasks'
+    paginate_by = 6
     ordering = ['-created_at']
     def get_queryset(self):
         queryset = super().get_queryset()
