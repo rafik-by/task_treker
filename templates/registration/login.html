@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Вход на сайт</h2>
+
+{% if form.errors %}
+    <p style = "color: red;">Неверное имя пользователя или пароль. Пробуйте снова.</p>
+
+{% endif %}
+
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Войти</button>
+
+    <input type="hidden" name="next" value="{{ next }}">
+</form>
+
+<p><a href="{% url 'password_reset' %}">Забыли пароль</a></p>
+{% endblock %}
