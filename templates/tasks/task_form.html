@@ -14,8 +14,10 @@
                         <div class="mb-3">
                             <label class="form-label">{{ field.label }}</label>
                             {{ field }}
-                            {% if field.errors %}
-                                <div class="text-danger small">{{ field.errors }}</div>
+                            {% if field.name == 'category' %}
+                                <div class="form-text">
+                                    <a href="{% url 'category-create' %}?next={{ request.get_full_path|urlencode }}">+ Создать новую категорию</a>
+                                </div>
                             {% endif %}
                         </div>
                     {% endfor %}
@@ -26,4 +28,23 @@
         </div>
     </div>
 </div>
+<script>
+    const dateInput = document.getElementById('id_due_date');
+    const timeInput = document.getElementById('id_due_time');
+
+    function syncMinTime() {
+        if (!dateInput || !timeInput) return;
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        if (dateInput.value === todayStr) {
+            timeInput.min = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        } else {
+            timeInput.removeAttribute('min');
+        }
+    }
+
+    dateInput?.addEventListener('change', syncMinTime);
+    syncMinTime();
+</script>
 {% endblock %}

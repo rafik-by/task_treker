@@ -112,6 +112,7 @@ LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 LOGIN_URL = "login"
 TIME_ZONE = 'Europe/Minsk'
+USE_TZ = True
 LANGUAGE_CODE = 'ru-ru'
 
 MEDIA_URL = '/media/'

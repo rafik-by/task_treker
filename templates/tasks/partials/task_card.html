@@ -24,7 +24,9 @@
                 <a href="{% url 'task-detail' task.pk %}" class="btn btn-sm btn-outline-primary">Открыть</a>
                 <a href="{% url 'task-update' task.pk %}" class="btn btn-sm btn-outline-secondary">Ред.</a>
             </div>
+            {% if not task.is_past_day %}
             <button class="btn btn-sm btn-outline-danger" hx-delete="{% url 'task-delete-htmx' task.pk %}" hx-confirm="Вы уверены?" hx-target="#task-{{ task.pk }}" hx-swap="outerHTML">Удалить</button>
+            {% endif %}
         </div>
     </div>
 </div>

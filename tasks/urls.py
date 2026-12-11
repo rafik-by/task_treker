@@ -19,5 +19,8 @@ urlpatterns = [
     path('task/<int:pk>/status/', views.task_status_update, name='task-status-update'),
     path('task/<int:pk>/delete-htmx/', views.task_delete_htmx, name='task-delete-htmx'),
     path('category/create/', views.CategoryCreateView.as_view(), name='category-create'),
+    path('task/<int:pk>/toggle-status/', views.task_toggle_status, name='task-toggle-status'),
+    path('categories/', views.CategoryListView.as_view(), name='category-list'),
+    path('category/<int:pk>/delete/', views.CategoryDeleteView.as_view(), name='category-delete'),
 ]
 

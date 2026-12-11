@@ -66,9 +66,11 @@
                     <a href="{% url 'task-update' task.pk %}" class="btn btn-warning">
                         <i class="bi bi-pencil"></i> Редактировать
                     </a>
+                    {% if not task.is_past_day %}
                     <a href="{% url 'task-delete' task.pk %}" class="btn btn-danger">
                         <i class="bi bi-trash"></i> Удалить
                     </a>
+                    {% endif %}
                 </div>
             </div>
         </div>

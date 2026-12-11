@@ -2,9 +2,12 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .models import Task, TaskList, Category
-from .forms import TaskForm, TaskListForm
+from .forms import TaskForm, TaskListForm, CategoryForm
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render, redirect
+from django.contrib import messages
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 def index(request):
     if request.user.is_authenticated:
@@ -48,6 +51,7 @@ class TaskCalendarView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        today = timezone.localdate()
 
         year = self.request.GET.get('year')
         month = self.request.GET.get('month')
@@ -56,7 +60,6 @@ class TaskCalendarView(LoginRequiredMixin, ListView):
             year = int(year)
             month = int(month)
         else:
-            today = date.today()
             year = today.year
             month = today.month
 
@@ -80,13 +83,20 @@ class TaskCalendarView(LoginRequiredMixin, ListView):
             week_data = []
             for day in week:
                 if day != 0:
+                    current_date = date(year, month, day)
                     week_data.append({
                         'day': day,
+                        'date': current_date,
+                        'is_past': current_date < today,
+                        'is_today': current_date == today,
                         'tasks': tasks_by_day.get(day, [])
                     })
                 else:
                     week_data.append({
                         'day': 0,
+                        'date': None,
+                        'is_past': False,
+                        'is_today': False,
                         'tasks': []
                     })
             calendar_data.append(week_data)
@@ -104,7 +114,7 @@ class TaskCalendarView(LoginRequiredMixin, ListView):
 
         context['prev_month'] = prev_month
         context['next_month'] = next_month
-        context['today'] = date.today()
+        context['today'] = today
 
         return context
 
@@ -140,9 +150,20 @@ def task_status_update(request, pk):
     return render(request, 'tasks/partials/task_card.html', {'task': task})
 
 @login_required
+@require_POST
+def task_toggle_status(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    task.status = 'todo' if task.status == 'done' else 'done'
+    task.save(update_fields=['status', 'updated_at'])
+    next_url = request.POST.get('next')
+    return redirect(next_url) if next_url else redirect('task-calendar')
+
+@login_required
 @require_http_methods(["DELETE"])
 def task_delete_htmx(request, pk):
     task = get_object_or_404(Task, pk=pk)
+    if task.is_past_day:
+        return HttpResponse("Нельзя удалить задачу за прошедший день.", status=403)
     task.delete()
     return HttpResponse("")
 
@@ -155,6 +176,24 @@ class TaskCreateView(LoginRequiredMixin, CreateView):
     form_class = TaskForm
     template_name = 'tasks/task_form.html'
     success_url = reverse_lazy('task-list')
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        due_date_str = request.GET.get('due_date')
+        if due_date_str:
+            try:
+                if date.fromisoformat(due_date_str) < timezone.localdate():
+                    messages.error(request, 'Нельзя добавлять задачи в прошедшие дни.')
+                    return redirect('task-calendar')
+            except ValueError:
+                pass
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
 
     def get_initial(self):
         initial = super().get_initial()
@@ -169,13 +208,57 @@ class TaskUpdateView(LoginRequiredMixin, UpdateView):
     template_name = 'tasks/task_form.html'
     success_url = reverse_lazy('task-list')
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
 class TaskDeleteView(LoginRequiredMixin, DeleteView):
     model = Task
     template_name = 'tasks/task_confirm_delete.html'
     success_url = reverse_lazy('task-list')
+    
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        if self.get_object().is_past_day:
+            messages.error(request, 'Нельзя удалить задачу за прошедший день.')
+            return redirect('task-calendar')
+        return super().dispatch(request, *args, **kwargs)
+
+class CategoryListView(LoginRequiredMixin, ListView):
+    model = Category
+    template_name = 'tasks/category_list.html'
+    context_object_name = 'categories'
+
+    def get_queryset(self):
+        return Category.objects.filter(user=self.request.user).order_by('name')
+
 
 class CategoryCreateView(LoginRequiredMixin, CreateView):
     model = Category
-    fields = ['name']
+    form_class = CategoryForm
     template_name = 'tasks/category_form.html'
-    success_url = reverse_lazy('task-create')
+    success_url = reverse_lazy('category-list')
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        messages.success(self.request, f'Категория «{form.instance.name}» создана.')
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        next_url = self.request.GET.get('next') or self.request.POST.get('next')
+        return next_url or super().get_success_url()
+
+
+class CategoryDeleteView(LoginRequiredMixin, DeleteView):
+    model = Category
+    success_url = reverse_lazy('category-list')
+
+    def get_queryset(self):
+        return Category.objects.filter(user=self.request.user)
