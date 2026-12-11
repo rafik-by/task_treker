@@ -8,7 +8,7 @@
     <header>
         <a href = "/">Главная</a> |
 
-        {% if user.is-authenticated %}
+        {% if user.is_authenticated %}
             <span>Привет, <strong>{{ user.username}} </strong></span> |
 
             <form action="{% url 'logout' %}" method="post"
