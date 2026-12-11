@@ -1,0 +1,23 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4"><h2>Задачи</h2></div>
+    <div class="col-md-5">
+        <form method="get" class="d-flex">
+            <input type="text" name="q" class="form-control me-2" placeholder="Поиск задач..." value="{{ request.GET.q }}"
+                   hx-get="{% url 'task-list' %}" hx-trigger="keyup changed delay:500ms" hx-target="#main-content" hx-select="#main-content">
+        </form>
+    </div>
+    <div class="col-md-3 text-end">
+        <a href="{% url 'task-create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Новая задача</a>
+    </div>
+</div>
+<div id="main-content">
+    <div id="tasks-container" class="row">
+        {% for task in tasks %}
+        <div class="col-md-6 col-lg-4 mb-4">{% include 'tasks/partials/task_card.html' %}</div>
+        {% empty %}<div class="col-12"><div class="alert alert-info shadow-sm">Задач не найдено.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
