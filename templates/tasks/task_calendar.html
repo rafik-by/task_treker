@@ -1,0 +1,88 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h2>Календарь задач</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <div class="btn-group">
+            <a href="?year={{ prev_month.year }}&month={{ prev_month.month }}" class="btn btn-outline-secondary">
+                <i class="bi bi-chevron-left"></i> Пред. месяц
+            </a>
+            <a href="{% url 'task-calendar' %}" class="btn btn-outline-primary">Сегодня</a>
+            <a href="?year={{ next_month.year }}&month={{ next_month.month }}" class="btn btn-outline-secondary">
+                След. месяц <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h3 class="text-center mb-0 text-capitalize">{{ month_name }} {{ year }}</h3>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered mb-0" style="table-layout: fixed; min-width: 800px;">
+                <thead class="bg-light text-center">
+                    <tr>
+                        <th style="width: 14.28%">Пн</th>
+                        <th style="width: 14.28%">Вт</th>
+                        <th style="width: 14.28%">Ср</th>
+                        <th style="width: 14.28%">Чт</th>
+                        <th style="width: 14.28%">Пт</th>
+                        <th style="width: 14.28%" class="text-danger">Сб</th>
+                        <th style="width: 14.28%" class="text-danger">Вс</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for week in calendar_data %}
+                    <tr>
+                        {% for item in week %}
+                        <td style="height: 120px; vertical-align: top;" class="{% if item.day == 0 %}bg-light{% elif item.day == today.day and month == today.month and year == today.year %}bg-info bg-opacity-10{% endif %}">
+                            {% if item.day != 0 %}
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold">{{ item.day }}</span>
+                                <a href="{% url 'task-create' %}?due_date={{ year }}-{{ month|stringformat:'02d' }}-{{ item.day|stringformat:'02d' }}" class="btn btn-sm btn-link p-0 text-decoration-none" title="Добавить задачу">
+                                    <i class="bi bi-plus-circle text-muted"></i>
+                                </a>
+                            </div>
+                            <div class="task-list">
+                                {% for task in item.tasks %}
+                                <div class="mb-1">
+                                    <a href="{% url 'task-detail' task.pk %}"
+                                       class="badge text-wrap text-start w-100 p-2
+                                              {% if task.status == 'done' %}bg-success{% elif task.priority == 'high' %}bg-danger{% elif task.priority == 'medium' %}bg-warning text-dark{% else %}bg-primary{% endif %}"
+                                       title="{{ task.title }}">
+                                        {% if task.due_time %}<span class="small opacity-75">[{{ task.due_time|time:"H:i" }}]</span> {% endif %}{{ task.title|truncatechars:20 }}
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .task-list {
+        max-height: 85px;
+        overflow-y: auto;
+        font-size: 0.75rem;
+    }
+    .task-list::-webkit-scrollbar {
+        width: 3px;
+    }
+    .task-list::-webkit-scrollbar-thumb {
+        background-color: #dee2e6;
+        border-radius: 3px;
+    }
+</style>
+{% endblock %}

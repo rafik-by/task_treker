@@ -1,10 +1,8 @@
 from django.db import models
 from django.conf import settings
 
-
 class TaskList(models.Model):
     title = models.CharField(max_length=100, verbose_name="Название списка")
-    # Пока привязываем к пользователю. Если пользователя нет (null=True), пока не настроили авторизацию.
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -12,14 +10,11 @@ class TaskList(models.Model):
         verbose_name="Пользователь"
     )
     created_at = models.DateTimeField(auto_now_add=True)
-
     def __str__(self):
         return self.title
-
     class Meta:
         verbose_name = "Список задач"
         verbose_name_plural = "Списки задач"
-
 
 class Task(models.Model):
     STATUS_CHOICES = [
@@ -27,34 +22,29 @@ class Task(models.Model):
         ('in_progress', 'В процессе'),
         ('done', 'Выполнено'),
     ]
-
     PRIORITY_CHOICES = [
         ('low', 'Низкий'),
         ('medium', 'Средний'),
         ('high', 'Высокий'),
     ]
-
     title = models.CharField(max_length=200, verbose_name="Название задачи")
     description = models.TextField(blank=True, verbose_name="Описание")
-
-    # Связь со списком задач
     task_list = models.ForeignKey(
         TaskList,
         on_delete=models.CASCADE,
         related_name='tasks',
         verbose_name="Список задач"
     )
-
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='todo', verbose_name="Статус")
     priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default='medium', verbose_name="Приоритет")
-    due_date = models.DateField(null=True, blank=True, verbose_name="Дедлайн")
-
+    due_date = models.DateField(null=True, blank=True, verbose_name="Дата выполнения")
+    due_time = models.TimeField(null=True, blank=True, verbose_name="Время выполнения")
+    image = models.ImageField(upload_to='tasks/images/', null=True, blank=True, verbose_name="Изображение")
+    attachment = models.FileField(upload_to='tasks/attachments/', null=True, blank=True, verbose_name="Файл")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
-
     def __str__(self):
         return self.title
-
     class Meta:
         verbose_name = "Задача"
         verbose_name_plural = "Задачи"

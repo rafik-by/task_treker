@@ -24,3 +24,11 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+temp_final/
+*.pyc
+build_history.py
+clean_comments.py
+prepare_stage_1.py
+media/
+
