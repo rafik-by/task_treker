@@ -42,6 +42,7 @@ class TaskForm(forms.ModelForm):
             self.fields['category'].queryset = Category.objects.filter(user=user).order_by('name')
         if not self.instance.pk:
             self.fields['due_date'].widget.attrs['min'] = timezone.localdate().isoformat()
+        self.fields['task_list'].required = False
 
     def clean(self):
         cleaned_data = super().clean()

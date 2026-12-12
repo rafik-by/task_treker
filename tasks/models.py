@@ -57,6 +57,7 @@ class Task(models.Model):
         TaskList,
         on_delete=models.CASCADE,
         related_name='tasks',
+        null=True, blank=True,
         verbose_name="Список задач"
     )
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='todo', verbose_name="Статус")
