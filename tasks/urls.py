@@ -22,5 +22,6 @@ urlpatterns = [
     path('task/<int:pk>/toggle-status/', views.task_toggle_status, name='task-toggle-status'),
     path('categories/', views.CategoryListView.as_view(), name='category-list'),
     path('category/<int:pk>/delete/', views.CategoryDeleteView.as_view(), name='category-delete'),
+    path('task/<int:pk>/remove-from-list/', views.remove_task_from_list, name='task-remove-from-list'),
 ]
 
