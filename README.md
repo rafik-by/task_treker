@@ -32,7 +32,10 @@
    ```bash
    docker-compose up --build
    ```
-
+3. **Провести миграции**:
+   ```bash
+   docker compose exec web python manage.py migrate
+   ```
 Адрес: `http://localhost:8000/`
 
 ## API Endpoints
