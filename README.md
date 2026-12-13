@@ -23,19 +23,17 @@
 ## Запуск через Docker
 
 
-1. **Надо склонировать репозиторий и собрать и запустить докер**:
+1. **Надо склонировать репозиторий**:
+   ```bash
+   git clone https://github.com/rafik-by/task_treker
+   ```
+   
+2. **Cобрать и запустить докер**:
    ```bash
    docker-compose up --build
    ```
 
 Адрес: `http://localhost:8000/`
-
-## Запуск тестов
-
-Для запуска тестов используйте команду:
-```bash
-python manage.py test
-```
 
 ## API Endpoints
 
