@@ -84,3 +84,20 @@ class TaskViewTest(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Task.objects.filter(id=self.task.id).exists())
 
+
+
+
+class APITest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(username='apiuser', password='password123')
+        self.client.login(username='apiuser', password='password123')
+        self.task = Task.objects.create(title='API Task')
+
+    def test_get_tasks_api(self):
+        response = self.client.get('/api/tasks/')
+        self.assertEqual(response.status_code, 200)
+
+    def test_get_task_lists_api(self):
+        response = self.client.get('/api/task-lists/')
+        self.assertEqual(response.status_code, 200)
