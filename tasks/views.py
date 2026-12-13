@@ -167,6 +167,15 @@ def task_delete_htmx(request, pk):
     task.delete()
     return HttpResponse("")
 
+@login_required
+@require_POST
+def remove_task_from_list(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    task.task_list = None
+    task.save(update_fields=['task_list'])
+    messages.success(request, f'Задача «{task.title}» перемещена во Входящие.')
+    return redirect('tasklist-list')
+
 class TaskDetailView(LoginRequiredMixin, DetailView):
     model = Task
     template_name = 'tasks/task_detail.html'
