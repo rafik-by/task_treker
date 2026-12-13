@@ -30,6 +30,13 @@
 
 Адрес: `http://localhost:8000/`
 
+## Запуск тестов
+
+Для запуска тестов используйте команду:
+```bash
+python manage.py test
+```
+
 ## API Endpoints
 
 - `/api/tasks/` — Список всех задач
