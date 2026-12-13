@@ -131,7 +131,7 @@ class TaskListView(LoginRequiredMixin, ListView):
 
         if query:
             queryset = queryset.filter(
-                Q(title__icontains=query) | Q(description__icontains=query)
+                Q(title__icontains=query) | Q(description__icontains=query)| Q(category__name__icontains=query)
             )
         return queryset
 
