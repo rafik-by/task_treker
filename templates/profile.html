@@ -15,7 +15,10 @@
                     <p class="mb-1 text-muted">Email</p>
                     <h5>{{ user.email|default:"Не указан" }}</h5>
                 </div>
-                <div class="mt-4">
+                <div class="mt-4 d-flex justify-content-center gap-2 flex-wrap">
+                    <a href="{% url 'password_change' %}" class="btn btn-primary">
+                        <i class="bi bi-key"></i> Сменить пароль
+                    </a>
                     <a href="{% url 'task-list' %}" class="btn btn-outline-primary">К списку задач</a>
                 </div>
             </div>
