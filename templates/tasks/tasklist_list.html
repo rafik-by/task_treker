@@ -9,11 +9,20 @@
 <div class="accordion shadow-sm" id="accordionLists">
     {% for list in task_lists %}
     <div class="accordion-item">
-        <h2 class="accordion-header" id="heading{{ list.id }}">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ list.id }}" aria-expanded="false" aria-controls="collapse{{ list.id }}">
-                <strong>{{ list.title }}</strong>
-                <span class="badge bg-secondary ms-3">{{ list.tasks.count }} задач</span>
-        </h2>
+        <div class="d-flex align-items-center bg-light">
+            <h2 class="accordion-header flex-grow-1 mb-0" id="heading{{ list.id }}">
+                <button class="accordion-button collapsed bg-light shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ list.id }}" aria-expanded="false" aria-controls="collapse{{ list.id }}">
+                    <strong>{{ list.title }}</strong>
+                    <span class="badge bg-secondary ms-3">{{ list.tasks.count }} задач</span>
+                </button>
+            </h2>
+            <div class="pe-3">
+                <a href="{% url 'tasklist-delete' list.pk %}" class="btn btn-sm btn-outline-danger" title="Удалить список">
+                    Удалить
+                </a>
+            </div>
+
+        </div>
         <div id="collapse{{ list.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ list.id }}" data-bs-parent="#accordionLists">
             <div class="accordion-body">
                 <ul class="list-group list-group-flush">
@@ -34,7 +43,7 @@
                                 <form action="{% url 'task-remove-from-list' task.pk %}" method="post" class="d-inline">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-sm btn-outline-warning" title="Убрать из этого списка">
-                                        Убрать из списка
+                                        Убрать
                                     </button>
                                 </form>
                                 <a href="{% url 'task-delete' task.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
@@ -46,6 +55,7 @@
                 </ul>
             </div>
         </div>
+
     </div>
     {% empty %}
         <div class="alert alert-info">У вас пока нет списков задач. Создайте первый!</div>

@@ -7,7 +7,6 @@
     </div>
     <div class="card-body">
         <p>Вы уверены, что хотите удалить список: <strong>"{{ object.title }}"</strong>?</p>
-        <p class="text-muted">Внимание: все задачи внутри этого списка тоже удалятся!</p>
         <form method="post">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger">Да, удалить</button>
